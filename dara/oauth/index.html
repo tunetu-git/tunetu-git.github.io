@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Dara Automat · Verbindung</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       background:#111;color:#eee;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+  .box{max-width:560px;padding:32px;text-align:center}
+  h1{font-size:20px;font-weight:600;margin:0 0 12px}
+  p{color:#aaa;margin:8px 0}
+  code{display:block;margin:20px 0;padding:16px;background:#222;border-radius:8px;
+       font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;color:#fff;user-select:all}
+  button{padding:12px 22px;border:0;border-radius:8px;background:#e8c27a;color:#111;font-weight:600;cursor:pointer;font-size:15px}
+  .fehler{color:#ff8a80}
+</style>
+</head>
+<body>
+<div class="box" id="box"></div>
+<script>
+  var q = new URLSearchParams(location.search), box = document.getElementById('box');
+  if (q.get('code')) {
+    box.innerHTML = '<h1>Zustimmung erteilt</h1><p>Diesen Code jetzt kopieren und Claude schicken.<br>Er ist nur wenige Minuten gültig.</p>' +
+      '<code id="c"></code><button id="b">Code kopieren</button>';
+    document.getElementById('c').textContent = q.get('code');
+    document.getElementById('b').onclick = function () {
+      navigator.clipboard.writeText(q.get('code')).then(function () {
+        document.getElementById('b').textContent = 'Kopiert ✓';
+      });
+    };
+    history.replaceState(null, '', location.pathname);
+  } else if (q.get('error')) {
+    box.innerHTML = '<h1 class="fehler">Nicht verbunden</h1><p id="e"></p>';
+    document.getElementById('e').textContent = 'Google meldet: ' + q.get('error');
+  } else {
+    box.innerHTML = '<h1>Dara Automat</h1><p>Diese Seite zeigt nach der Zustimmung bei Google den Verbindungscode an.</p>';
+  }
+</script>
+</body>
+</html>
